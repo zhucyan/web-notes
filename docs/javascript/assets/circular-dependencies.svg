@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 354" role="img" aria-labelledby="title desc">
+  <title id="title">ESM 与 CommonJS 循环依赖对照</title>
+  <desc id="desc">ESM 先建立双向绑定再执行，提前读取未初始化的 const 会产生 ReferenceError。CommonJS 同步执行 require，回访尚未执行完毕的模块时可能拿到部分导出对象。</desc>
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0l9 4.5L0 9z" fill="#64748b"/></marker></defs>
+  <rect width="960" height="354" rx="22" fill="#f8fafc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="38" y="45" font-size="24" font-weight="700" fill="#0f172a">A ↔ B：循环中读到了什么？</text>
+    <rect x="38" y="72" width="420" height="237" rx="16" fill="#fff" stroke="#818cf8" stroke-width="2"/>
+    <text x="62" y="109" font-size="21" font-weight="700" fill="#3730a3">ESM · 实时绑定</text>
+    <rect x="63" y="139" width="112" height="46" rx="10" fill="#e0e7ff"/><text x="105" y="168" font-size="19" fill="#312e81">A</text>
+    <rect x="319" y="139" width="112" height="46" rx="10" fill="#e0e7ff"/><text x="361" y="168" font-size="19" fill="#312e81">B</text>
+    <path d="M180 151h127" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/><path d="M314 174H187" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="62" y="220" font-size="16" fill="#334155">先链接绑定，再执行模块</text>
+    <text x="62" y="250" font-size="16" fill="#334155">过早读取未初始化的 const / let</text>
+    <text x="62" y="280" font-size="16" font-weight="700" fill="#b91c1c">→ ReferenceError（TDZ）</text>
+    <rect x="502" y="72" width="420" height="237" rx="16" fill="#fff" stroke="#38bdf8" stroke-width="2"/>
+    <text x="526" y="109" font-size="21" font-weight="700" fill="#075985">CommonJS · 同步执行</text>
+    <rect x="527" y="139" width="112" height="46" rx="10" fill="#e0f2fe"/><text x="569" y="168" font-size="19" fill="#075985">A</text>
+    <rect x="783" y="139" width="112" height="46" rx="10" fill="#e0f2fe"/><text x="825" y="168" font-size="19" fill="#075985">B</text>
+    <path d="M644 151h127" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/><path d="M778 174H651" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="526" y="220" font-size="16" fill="#334155">require 时运行目标模块</text>
+    <text x="526" y="250" font-size="16" fill="#334155">回访未完成的 A，看到当前导出</text>
+    <text x="526" y="280" font-size="16" font-weight="700" fill="#0369a1">→ 部分属性或空对象</text>
+  </g>
+</svg>

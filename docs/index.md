@@ -8,7 +8,7 @@ hero:
   tagline: 你只管前进、剩下的交给时间。
   actions:
     - theme: brand
-      text: javascript基础
+      text: javascript
       link: /javascript/01-var-let-const-and-data-types
     # - theme: alt
     #   text: API Examples
@@ -18,7 +18,7 @@ features:
   - title: javascript
     details: js、ts的基础知识
   - title: vue
-    details: vue2、vue3的核心支持
+    details: vue2、vue3的核心知识点
   - title: Vue Router、Pinia、状态管理
     details: 路由与状态管理
   - title: 组件设计

@@ -4,6 +4,12 @@
 
 本文以浏览器与构建工具中的前端实践为主线：以 ES Module（ESM）为默认选择，理解 CommonJS（CJS）为什么仍在生态中存在，最后把 UMD 放回它擅长的兼容发布场景。循环依赖与 Tree Shaking 会贯穿其中。
 
+::: tip 先记住这张选型地图
+写现代前端应用或库源码，优先使用 **ESM**；维护 Node 配置或消费旧包时会遇到 **CJS**；需要让同一份库兼容 AMD、CJS 和传统 `<script>` 全局变量时，再考虑 **UMD**。UMD 是发布包装形式，不能与 ESM、CJS 的加载机制直接画等号。
+:::
+
+![ESM、CommonJS 与 UMD 的使用场景对照图](./assets/module-formats.svg)
+
 ## 模块化解决什么问题
 
 在没有模块的时代，多个 `<script>` 共享同一个全局作用域；脚本顺序决定依赖是否存在，变量名也容易互相覆盖。
@@ -22,6 +28,8 @@
 - **复用与拆分**：按功能组织代码，并在需要时按模块或代码块加载。
 
 模块不是天然等同于“一个文件”。文件是最常见的承载方式；真正的模块是带有导入、导出、加载、链接和执行规则的单元。
+
+理解后文时，可以始终追问三个问题：**依赖何时确定？模块何时执行？导入方拿到的是绑定，还是导出对象？** 这三个问题能解释大多数互操作、循环依赖和构建优化现象。
 
 ## ES Module：现代前端的默认模块系统
 
@@ -54,6 +62,8 @@ console.log(locale, toUpper("web notes"));
 
 导入的名字必须与具名导出的名字匹配，除非使用 `as` 改名；默认导入的本地变量名可以自行决定。
 
+> **阅读提示**：上面的两个代码块代表两个文件。浏览器原生运行时，请用 `type="module"` 加载入口 `app.js`，并确保相对导入路径指向实际文件。
+
 ### 静态结构、实时绑定与严格模式
 
 ESM 的静态 `import` 和 `export` 只能出现在模块顶层，并要求可静态分析的模块标识符。引擎或构建工具可以在执行用户代码前先发现模块依赖图、建立导出绑定，再按规则执行模块。
@@ -77,7 +87,13 @@ increment();
 console.log(count); // 1
 ```
 
+如果随后再次调用 `increment()`，同一处 `count` 会读到 `2`。这里变化的是导出模块中的绑定；导入方执行 `count = 10` 会报错。**实时绑定不意味着对象被冻结**：若导出的是对象，导入方仍可能修改其属性。
+
 模块也天然处于严格模式，并有独立的模块作用域；顶层 `this` 不再等同于传统脚本中的 `window`。这些差异是从经典 `<script>` 迁移到模块时需要特别留意的行为变化。
+
+::: warning “静态”说的是依赖声明，不是下载一定同步
+静态 `import` 让工具在执行前知道依赖关系；浏览器获取模块文件仍通过网络进行。动态 `import()` 则把“何时发起这段依赖的加载”交给运行中的代码决定。
+:::
 
 ### 浏览器原生 ESM 与动态 `import()`
 
@@ -118,6 +134,8 @@ async function openChart() {
 
 不要把 Vite 的 `import.meta.glob`、路径别名或自动转换 CJS 的结果当成 JavaScript 标准的一部分；它们是构建工具提供的工程能力。
 
+例如 `import { useState } from "react"` 在 Vite 开发服务器中可工作，不能据此推断浏览器直接打开同一源码文件也能解析 `"react"`。两者之间还有 npm 包解析和依赖预构建这层工具能力。
+
 ## Tree Shaking：为什么静态结构是前提
 
 Tree Shaking 指构建阶段通过模块依赖图移除确定不会被使用、且移除后不会改变可观察行为的代码。它不是一个“运行时自动清理器”，也不是只要使用 ESM 就必然生效。
@@ -145,6 +163,13 @@ console.log(add(1, 2));
 ```
 
 这是 ESM 的优势：`import { add }` 和 `export function debugMath` 在构建前就具有稳定的语法结构，工具可以直接建立“使用了什么”的图，而不必真的执行模块。
+
+```text
+入口 app.js → 使用 math.js 的 add → 保留 add
+                         └→ 未使用 debugMath → 满足安全条件时移除
+```
+
+这里的“安全条件”很重要：如果删除代码会改变模块初始化、全局状态或其他可观察行为，构建器就不能只凭“没有导入这个名字”作决定。
 
 ### 顶层副作用与 `sideEffects`
 
@@ -198,6 +223,8 @@ module.exports.version = 1;
 
 在模块执行开始时，`exports` 只是 `module.exports` 的一个局部别名。给 `exports.x` 添加属性，等同于给当前导出对象添加属性；但给 `exports` 整体重新赋值，只是改变本地变量，并不会替换最终导出。
 
+可以把初始关系记作 `exports ──→ {}` 与 `module.exports ──→ {}`，两条引用指向同一个对象。执行 `module.exports = newValue` 后，只有后者改指向新值。
+
 ```javascript
 // user.cjs
 exports.getName = () => "Ada";
@@ -228,6 +255,8 @@ legacyPackage.run();
 
 现实项目常需要从 ESM 导入 CJS 包。Node.js 中 CJS 的 `module.exports` 会作为默认导出提供；一些常见的命名导出模式还可能被静态分析为具名导出，但这不是所有运行时和构建转换都必须提供的保证。
 
+下例假定 `legacy-package` 的 `module.exports` 是带有 `run` 方法的对象：
+
 ```javascript
 import legacyPackage from "legacy-package";
 
@@ -246,6 +275,8 @@ legacyPackage.run();
 ## 循环依赖：同一问题，两种观察结果
 
 当 A 依赖 B、B 又依赖 A 时，就形成循环依赖。它不是语法错误；关键在于模块执行期间是否读取了对方尚未初始化的值。ESM 和 CJS 都能遇到循环，但暴露出的行为不同。
+
+![ESM 与 CommonJS 循环依赖时的读取结果对照图](./assets/circular-dependencies.svg)
 
 ### ESM：绑定先建立，读取仍受初始化时序约束
 
@@ -277,6 +308,8 @@ console.log(a); // 可能抛出 ReferenceError：a 尚未初始化
 ```
 
 因此 ESM 循环依赖需要关注初始化顺序和顶层副作用，而不是把导入当作值复制。
+
+在这个例子中，以 `a.mjs` 为入口时，会先执行它的依赖 `b.mjs`；`b.mjs` 顶层读取 `a` 便会触发错误。入口和依赖路径可能影响执行顺序，所以排查时要从实际入口沿模块图推演。
 
 ### CommonJS：可能拿到部分导出对象
 
@@ -328,6 +361,8 @@ UMD（Universal Module Definition）不是语言标准模块系统，而是一�
 
 它解决的是“同一个库要兼容多种旧宿主”的发布问题。今天如果库的用户只能通过 CDN 的传统 `<script>` 标签使用全局变量，UMD 仍可能有价值；但现代应用源码通常不应手写 UMD，也不应为了“万能”而优先发布它。ESM 的静态结构、原生浏览器支持和优化空间更适合作为现代默认产物。
 
+例如以传统脚本方式加载该产物后，可以通过 `globalThis.LegacyWidget.mount()` 调用；在 CJS 环境中，调用方则得到 `module.exports`。这两个入口来自同一份包装代码，但遵循各自宿主的加载规则。
+
 ## ESM、CJS、UMD 选型对照
 
 | 维度 | ESM | CJS | UMD |
@@ -360,6 +395,8 @@ ESM 是浏览器与现代前端工具链共同支持的默认模块系统：静�
 - [MDN：JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules)
 - [MDN：import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
 - [Vite：Features](https://vite.dev/guide/features)
+- [Vite：Dependency Pre-Bundling](https://vite.dev/guide/dep-pre-bundling)
 - [Webpack：Tree Shaking](https://webpack.js.org/guides/tree-shaking/)
 - [Node.js：CommonJS modules](https://nodejs.org/api/modules.html)
 - [Node.js：ECMAScript modules](https://nodejs.org/api/esm.html)
+- [UMD 项目：通用模块定义模式](https://github.com/umdjs/umd)

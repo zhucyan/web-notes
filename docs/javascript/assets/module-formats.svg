@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="title desc">
+  <title id="title">ESM、CommonJS 与 UMD 的使用场景</title>
+  <desc id="desc">ESM 面向浏览器原生模块与现代构建工具；CommonJS 面向 Node 和旧包；UMD 是按 AMD、CommonJS、全局脚本环境选择分支的库包装。</desc>
+  <rect width="960" height="390" rx="22" fill="#f8fafc"/>
+  <text x="40" y="49" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">先看运行环境，再选模块格式</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="40" y="83" width="280" height="251" rx="16" fill="#fff" stroke="#818cf8" stroke-width="2"/>
+    <circle cx="76" cy="122" r="18" fill="#e0e7ff"/><text x="68" y="129" font-size="20" fill="#4338ca">①</text>
+    <text x="107" y="130" font-size="23" font-weight="700" fill="#312e81">ESM</text>
+    <text x="61" y="171" font-size="17" fill="#334155">import / export</text>
+    <path d="M64 204h224" stroke="#cbd5e1"/>
+    <text x="61" y="240" font-size="16" fill="#334155">浏览器原生模块</text>
+    <text x="61" y="271" font-size="16" fill="#334155">现代应用与库源码</text>
+    <rect x="61" y="293" width="119" height="27" rx="13" fill="#e0e7ff"/><text x="76" y="312" font-size="14" fill="#3730a3">默认选择</text>
+    <rect x="340" y="83" width="280" height="251" rx="16" fill="#fff" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="376" cy="122" r="18" fill="#e0f2fe"/><text x="368" y="129" font-size="20" fill="#0369a1">②</text>
+    <text x="407" y="130" font-size="23" font-weight="700" fill="#075985">CommonJS</text>
+    <text x="361" y="171" font-size="17" fill="#334155">require / module.exports</text>
+    <path d="M364 204h224" stroke="#cbd5e1"/>
+    <text x="361" y="240" font-size="16" fill="#334155">Node 与既有 npm 包</text>
+    <text x="361" y="271" font-size="16" fill="#334155">浏览器使用通常依赖构建</text>
+    <rect x="361" y="293" width="120" height="27" rx="13" fill="#e0f2fe"/><text x="375" y="312" font-size="14" fill="#075985">兼容旧生态</text>
+    <rect x="640" y="83" width="280" height="251" rx="16" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+    <circle cx="676" cy="122" r="18" fill="#fef3c7"/><text x="668" y="129" font-size="20" fill="#92400e">③</text>
+    <text x="707" y="130" font-size="23" font-weight="700" fill="#92400e">UMD</text>
+    <text x="661" y="171" font-size="17" fill="#334155">按宿主环境选择分支</text>
+    <path d="M664 204h224" stroke="#cbd5e1"/>
+    <text x="661" y="240" font-size="16" fill="#334155">AMD / CJS / 全局变量</text>
+    <text x="661" y="271" font-size="16" fill="#334155">传统 script 标签分发</text>
+    <rect x="661" y="293" width="117" height="27" rx="13" fill="#fef3c7"/><text x="675" y="312" font-size="14" fill="#92400e">按需发布</text>
+  </g>
+  <text x="40" y="365" font-family="Arial, sans-serif" font-size="15" fill="#475569">UMD 是发布包装；实际加载与执行规则取决于选中的分支。</text>
+</svg>
