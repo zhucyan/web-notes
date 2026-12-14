@@ -14,6 +14,9 @@ hero:
       text: 组件及业务架构
       link: /components/01-summary
     - theme: alt
+      text: 工程化
+      link: /engineering/01-npm-pnpm
+    - theme: alt
       text: 浏览器相关
       link: /browser/01-analyze-application-performance
 

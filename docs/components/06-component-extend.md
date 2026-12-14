@@ -8,7 +8,7 @@
 
 ### 重写props
 
-```javascirpt
+```javaScript
 
 import hui from "@/api/huiImport";
 
@@ -34,7 +34,7 @@ export default hDatePicker
 
 重写后通过重新注册同名公共组件，即可实现覆盖。
 
-```javascirpt
+```javaScript
 import hui from "@/api/huiImport";
 const _startPost = hui.hUpload.methods.startPost;
 let hUpload = {
@@ -80,7 +80,7 @@ export function withDefaultProps(Component, defaults = {}) {
 
 统一扩展组件
 
-```javascript
+```javaScript
 import hui from '@/api/huiImport'
 import { withDefaultProps } from './withDefaultProps'
 

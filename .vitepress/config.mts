@@ -8,12 +8,16 @@ export default defineConfig({
   title: "web-notes",
   description: "A VitePress Site",
   themeConfig: {
+    outline: {
+      level: [2, 3]
+    },
     // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: "Home", link: "/" },
       { text: "javascrpt", link: "/javascript/01-var-let-const-and-data-types" },
-      { text: "浏览器相关", link: "/browser/01-analyze-application-performance" },
       { text: "组件及业务架构", link: "/components/01-summary" },
+      { text: "工程化", link: "/engineering/01-npm-pnpm" },
+      { text: "浏览器相关", link: "/browser/01-analyze-application-performance" }
     ],
 
     sidebar: {
@@ -60,6 +64,15 @@ export default defineConfig({
           ],
         },
       ],
+      "/engineering/": [
+         {
+          text: "engineering",
+          items: [
+            { text: "npm和pnpm", link: "/engineering/01-npm-pnpm" },
+            { text: "webpack工程执行npm run dev发生了什么", link: "/engineering/02-when-npm-run-dev-webpack" },
+          ],
+        },
+      ]
     },
 
     socialLinks: [{ icon: "github", link: "https://github.com/vuejs/vitepress" }],
