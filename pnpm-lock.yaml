@@ -9,13 +9,13 @@ importers:
   .:
     devDependencies:
       mermaid:
-        specifier: ^13.0.0
+        specifier: 13.0.0
         version: 13.0.0
       vitepress:
         specifier: 2.0.0-alpha.21
         version: 2.0.0-alpha.21(postcss@8.5.33)
       vitepress-plugin-mermaid:
-        specifier: ^2.0.17
+        specifier: 2.0.17
         version: 2.0.17(mermaid@13.0.0)(vitepress@2.0.0-alpha.21(postcss@8.5.33))
 
 packages:
