@@ -2,16 +2,18 @@
 import { h } from 'vue'
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
+import MermaidToolbar from './MermaidToolbar.vue'
+import ImagePreview from './ImagePreview.vue'
 import './style.css'
 
 export default {
   extends: DefaultTheme,
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
-      // https://vitepress.dev/guide/extending-default-theme#layout-slots
+      'doc-after': () => h(ImagePreview),
     })
   },
-  enhanceApp({ app, router, siteData }) {
-    // ...
+  enhanceApp({ app }) {
+    app.component('MermaidToolbar', MermaidToolbar)
   }
 } satisfies Theme

@@ -17,6 +17,12 @@ hero:
       text: 工程化
       link: /engineering/01-npm-pnpm
     - theme: alt
+      text: vue相关
+      link: /vue/01-reactivity-fundamentals.md
+    - theme: alt
+      text: AI赋能
+      link: /ai/01-create-page-mcp.md
+    - theme: alt
       text: 浏览器相关
       link: /browser/01-analyze-application-performance
 
