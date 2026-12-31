@@ -39,7 +39,7 @@ pnpm run setup
 pnpm run dev
 ```
 
-打开 http://localhost:5173/components/button ，等待 H5 就绪。按钮点击后次数增加并显示提示。若先打开文档导致预览空白，点重新加载。单独调试可访问 http://localhost:5174/preview/#/pages/tag/index 。
+打开 `http://localhost:5173/components/button`，等待 H5 就绪。按钮点击后次数增加并显示提示。若先打开文档导致预览空白，点重新加载。单独调试可访问 `http://localhost:5174/preview/#/pages/tag/index`。
 
 根目录和 demo 各自安装、锁定依赖。根目录用 VitePress，demo 使用 uni-app H5。两者各自的 pnpm-workspace.yaml 用于配置安装策略。请保留两份锁文件。无需启动业务系统。
 
@@ -59,7 +59,7 @@ pnpm run build
 pnpm run preview
 ```
 
-访问 http://localhost:4173/ 。
+访问 `http://localhost:4173/`。
 发布 docs/.vitepress/dist 的全部内容到域名根目录，需支持目录首页与无后缀 URL 到 .html 的匹配。
 示例 Nginx 规则为 try_files $uri $uri.html $uri/ =404; 。
 预览位于 /preview/，使用 hash 路由。若发布到子路径，需同步调整 VitePress base、demo/src/manifest.json 的 h5.router.base、Phone.vue 中的预览路径。不要用 file:// 打开。
