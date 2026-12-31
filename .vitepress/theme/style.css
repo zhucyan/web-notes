@@ -129,3 +129,109 @@
   --vp-custom-block-tip-code-bg: var(--vp-c-brand-soft);
 }
 
+/* Article typography */
+.vp-doc {
+  font-size: clamp(1rem, 2.5vw, 1rem);
+  line-height: 1.6;
+  color: rgb(13,13,13)
+}
+.vp-doc p{
+  margin: 0.5rem 0;
+  line-height: 1.5;
+}
+
+html:not(.dark) .vp-doc {
+  --vp-c-text-1: #0d0d0d;
+  color: var(--vp-c-text-1);
+}
+.vp-doc h2 {
+  margin: 2rem 0 1rem
+}
+
+/* .vp-doc :is(h1, h2, h3, h4) {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+
+
+.vp-doc h3 {
+  font-size: 1.2em;
+}
+
+.vp-doc h4 {
+  font-size: 1.1em;
+} */
+
+.vp-doc li + li {
+  margin-top: 0;
+}
+
+/* Markdown fenced code blocks */
+:root {
+  --code-content-max-height: min(500px, 60vh);
+}
+
+.vp-doc div[class*='language-'] {
+  --code-header-height: 2.5rem;
+  --vp-code-font-size: 0.875rem;
+  --vp-code-line-height: 1.7143;
+  margin-inline: 0;
+  padding-top: var(--code-header-height);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 1.5rem;
+}
+
+html:not(.dark) .vp-doc div[class*='language-'] {
+  --vp-code-block-color: #202020;
+  background-color: #eee;
+}
+
+.vp-doc div[class*='language-'] > pre {
+  max-height: var(--code-content-max-height);
+  overflow: auto;
+  padding-block: 0.125rem 1rem;
+}
+
+.vp-doc div[class*='language-'] > .line-numbers-wrapper {
+  top: var(--code-header-height);
+  padding-top: 0.125rem;
+}
+
+.vp-doc div[class*='language-'] > button.copy + span.lang {
+  top: 0;
+  inset-inline: 1.5rem 4rem;
+  height: var(--code-header-height);
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--vp-c-text-1);
+  font-size: 0.8rem;
+  font-weight: 400;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* VitePress hides the language label when revealing its copy button. */
+.vp-doc div[class*='language-']:hover > button.copy + span.lang,
+.vp-doc div[class*='language-'] > button.copy:focus + span.lang {
+  opacity: 1;
+}
+
+.vp-doc div[class*='language-'] > span.lang::before {
+  content: '</>';
+  font: 600 0.875rem var(--vp-font-family-mono);
+  letter-spacing: -0.08em;
+}
+
+.vp-doc div[class*='language-'] > button.copy {
+  top: 0.5rem;
+  inset-inline-end: 0.625rem;
+  border-radius: 0.625rem;
+  opacity: 1;
+  background-color: transparent;
+  border-color: transparent;
+  width: 2rem;
+  height: 2rem;
+}
+

@@ -20,7 +20,7 @@ hero:
       text: vue相关
       link: /vue/01-reactivity-fundamentals.md
     - theme: alt
-      text: AI赋能
+      text: AI相关
       link: /ai/01-create-page-mcp.md
     - theme: alt
       text: 浏览器相关
